@@ -10,6 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Dancing+Script:wght@700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="extra.css" />
 </head>
 
 <body>
@@ -25,7 +26,10 @@
       <li><a href="#portfolio">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a href="#contact" class="btn-contact">Contact Me</a>
+    <div class="nav-actions">
+      <a href="#contact" class="btn-contact">Contact Me</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
     <button class="hamburger" id="hamburger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
@@ -54,7 +58,7 @@
       <div class="hero-badge badge-top">Firebase &amp; Supabase</div>
 
       <div class="hero-avatar">
-        <img class="hero-portrait" src="./images/ayesha-saeed.jpg" alt="Ayesha Saeed">
+        <img class="hero-portrait" src="./images/profile.jpeg" alt="Ayesha Saeed">
       </div>
 
       <div class="hero-badge badge-bottom">Clean Architecture</div>
@@ -142,6 +146,7 @@
     <div class="about-inner">
       <div class="about-avatar-wrap">
         <div class="about-avatar">
+          <img class="about-portrait" src="./images/profile.jpeg" alt="Ayesha Saeed">
         </div>
 
         <div class="about-badge">GitHub</div>
@@ -308,6 +313,31 @@
   </a>
 
   <script src="script.js"></script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+
+      function setTheme(theme) {
+        if (theme === 'dark') {
+          root.setAttribute('data-theme', 'dark');
+          btn.textContent = '☀️';
+        } else {
+          root.removeAttribute('data-theme');
+          btn.textContent = '🌙';
+        }
+        try { localStorage.setItem('theme', theme); } catch (e) {}
+      }
+
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      setTheme(saved === 'dark' ? 'dark' : 'light');
+
+      btn.addEventListener('click', function () {
+        setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+    })();
+  </script>
 </body>
 
 </html>
